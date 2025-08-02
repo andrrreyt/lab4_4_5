@@ -1,0 +1,44 @@
+﻿<Window x:Class="SeriesCalculatorApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вычислитель суммы ряда" Height="350" Width="400">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Вычисление суммы ряда:" 
+                  FontSize="16" FontWeight="Bold"
+                  Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+        <TextBlock Text="Формула: S(x) = Σ (cos(k/4)/(2k-1)) * x⁴" 
+                  Grid.Row="1" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Значение x:" Width="100" VerticalAlignment="Center"/>
+            <TextBox x:Name="XValueTextBox" Width="100" VerticalAlignment="Center" Text="1"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,15">
+            <TextBlock Text="Количество членов (n):" Width="150" VerticalAlignment="Center"/>
+            <TextBox x:Name="NTermsTextBox" Width="50" VerticalAlignment="Center" Text="10"/>
+        </StackPanel>
+
+        <Button x:Name="CalculateButton" 
+                Content="Вычислить сумму" 
+                Click="CalculateButton_Click"
+                Grid.Row="4" Padding="10" FontSize="14"
+                HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal">
+            <TextBlock Text="Результат:" FontWeight="Bold" Width="100" VerticalAlignment="Center"/>
+            <TextBox x:Name="ResultTextBox" Width="150" IsReadOnly="True" Background="LightGray"
+                    VerticalAlignment="Center" TextAlignment="Right"/>
+        </StackPanel>
+    </Grid>
+</Window>
